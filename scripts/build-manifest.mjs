@@ -6,7 +6,20 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FACETS = ['area', 'with', 'objective', 'project', 'technique', 'tool'];
+// Facet properties, published as facetInfo. values: who owns the values (core, teams, or core-and-teams);
+// person: the facet is about people; shareable: its values may be proposed to a team registry.
+const FACET_INFO = {
+  area: { description: 'The life domain the effort belongs to.', values: 'core', person: false, shareable: true },
+  with: { description: 'Who the effort involves, as a kind of person or group.', values: 'core-and-teams', person: true, shareable: false },
+  objective: { description: 'A goal or direction of effort that several projects serve.', values: 'teams', person: false, shareable: true },
+  project: { description: 'A project or initiative, including a bounded effort such as a trip.', values: 'teams', person: false, shareable: true },
+  technique: { description: 'A capability or method, named by capability and not by tool.', values: 'core-and-teams', person: false, shareable: true },
+  tool: { description: 'A named tool, service, software, product or system you use.', values: 'core-and-teams', person: false, shareable: true },
+  org: { description: 'A named organization the effort is for or about.', values: 'teams', person: false, shareable: true },
+  team: { description: 'A named group of people inside one organization; its note names the organization in org:.', values: 'teams', person: false, shareable: true },
+  person: { description: 'A named individual you keep notes about.', values: 'teams', person: true, shareable: false },
+};
+const FACETS = Object.keys(FACET_INFO);
 const STATUSES = ['active', 'proposed', 'deprecated'];
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const check = process.argv.includes('--check');
@@ -55,6 +68,14 @@ function scan(source, baseDir, baseRel, isTeam) {
       if (!NAME.test(file.slice(0, -3))) errors.push(`${path}: name must be lowercase-hyphenated`);
       if (!text.includes(`aliases: ["#${tag}"]`)) errors.push(`${path}: aliases must be ["#${tag}"]`);
       if (!STATUSES.includes(meta.status)) errors.push(`${path}: status must be one of ${STATUSES.join('|')}`);
+      if (!isTeam && FACET_INFO[facet].values === 'teams') errors.push(`${path}: ${facet} values belong in a team folder, not core`);
+      const extra = {};
+      if (facet === 'team') {
+        // a team names its parent organization; the org may be defined here or supplied by a directory
+        const m = /^org\/([a-z0-9-]+)$/.exec(meta.org || '');
+        if (!m || !NAME.test(m[1])) errors.push(`${path}: a team tag needs org: org/<name> naming its parent organization`);
+        extra.org = meta.org || null;
+      }
       tags.push({
         tag,
         facet,
@@ -65,6 +86,7 @@ function scan(source, baseDir, baseRel, isTeam) {
         definition: definition(text),
         path,
         hash: createHash('sha256').update(text).digest('hex'),
+        ...extra,
       });
     }
   }
@@ -112,7 +134,7 @@ if (errors.length) {
 }
 
 const manifestPath = join(root, 'registry.json');
-const next = JSON.stringify({ version: 2, facets: FACETS, teams, tags }, null, 2) + '\n';
+const next = JSON.stringify({ version: 2, facets: FACETS, facetInfo: FACET_INFO, teams, tags }, null, 2) + '\n';
 if (check) {
   const current = existsSync(manifestPath) ? readFileSync(manifestPath, 'utf8') : '';
   if (current !== next) {
