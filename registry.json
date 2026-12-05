@@ -6,8 +6,67 @@
     "objective",
     "project",
     "technique",
-    "tool"
+    "tool",
+    "org",
+    "team",
+    "person"
   ],
+  "facetInfo": {
+    "area": {
+      "description": "The life domain the effort belongs to.",
+      "values": "core",
+      "person": false,
+      "shareable": true
+    },
+    "with": {
+      "description": "Who the effort involves, as a kind of person or group.",
+      "values": "core-and-teams",
+      "person": true,
+      "shareable": false
+    },
+    "objective": {
+      "description": "A goal or direction of effort that several projects serve.",
+      "values": "teams",
+      "person": false,
+      "shareable": true
+    },
+    "project": {
+      "description": "A project or initiative, including a bounded effort such as a trip.",
+      "values": "teams",
+      "person": false,
+      "shareable": true
+    },
+    "technique": {
+      "description": "A capability or method, named by capability and not by tool.",
+      "values": "core-and-teams",
+      "person": false,
+      "shareable": true
+    },
+    "tool": {
+      "description": "A named tool, service, software, product or system you use.",
+      "values": "core-and-teams",
+      "person": false,
+      "shareable": true
+    },
+    "org": {
+      "description": "A named organization the effort is for or about.",
+      "values": "teams",
+      "person": false,
+      "shareable": true
+    },
+    "team": {
+      "description": "A named group of people inside one organization; its note names the organization in org:.",
+      "values": "teams",
+      "person": false,
+      "shareable": true
+    },
+    "person": {
+      "description": "A named individual you keep notes about.",
+      "values": "teams",
+      "person": true,
+      "shareable": false
+    }
+  },
   "teams": [
     {
       "id": "example-org",
@@ -301,6 +360,19 @@
       "hash": "930bb3039481068813607083f19ac48adf4dbc352c8c89eee7418bb6c98111a9"
     },
     {
+      "tag": "person/example-person",
+      "facet": "person",
+      "source": "example-org/example-component",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#person/example-person"
+      ],
+      "definition": "Placeholder for a named individual. Real people belong in a private registry or in local tag pages, never in a shared one.",
+      "path": "teams/example-org/example-component/person/example-person.md",
+      "hash": "0f3883fd440279b44b8ba77ca1ce902fe370a917c291b59f01faa26c099ad7c5"
+    },
+    {
       "tag": "project/example-project",
       "facet": "project",
       "source": "example-org/example-component",
@@ -311,7 +383,21 @@
       ],
       "definition": "Placeholder project owned by a team. Replace with a real project.",
       "path": "teams/example-org/example-component/project/example-project.md",
-      "hash": "42ab430e6072efda51b710de4edd85a0072345b8c6d5b14619297f66a3688b2f"
+      "hash": "09423f9377f48ee0471b0617328b852f7a42b03e1a7a18479803a9a62a65d4b0"
+    },
+    {
+      "tag": "team/example-team",
+      "facet": "team",
+      "source": "example-org/example-component",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#team/example-team"
+      ],
+      "definition": "Placeholder for a named team in [[org/example-org]]. A note tagged with this team belongs to that organization without an org tag of its own.",
+      "path": "teams/example-org/example-component/team/example-team.md",
+      "hash": "62d595c66fb916c93a3997249afe46d817dbc138e4841b0018038b584a23e227",
+      "org": "org/example-org"
     },
     {
       "tag": "tool/example-service",
@@ -335,9 +421,22 @@
       "aliases": [
         "#with/example-partner"
       ],
-      "definition": "Placeholder for a named person or organization. Named parties belong in a team folder, not core.",
+      "definition": "Placeholder for a kind of party specific to this team, such as a partner program. A named organization, team or person uses org/, team/ or person/ instead.",
       "path": "teams/example-org/example-component/with/example-partner.md",
-      "hash": "e3f434936c70a6b799555d897fa331938b4e002383424e5360d1165864233c53"
+      "hash": "8791e914b85e8f3aed2953d209870b2b38f07594532aa551315a173a32e39f06"
+    },
+    {
+      "tag": "org/example-org",
+      "facet": "org",
+      "source": "example-org",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#org/example-org"
+      ],
+      "definition": "Placeholder for a named organization. Hand-curate only organizations a directory service can't supply, such as a club, a school or a second affiliation.",
+      "path": "teams/example-org/org/example-org.md",
+      "hash": "b28180add480d7c9fe47c6f32308a9ff5dcb79303ae412ce2aea7fdf900d9b24"
     }
   ]
 }
