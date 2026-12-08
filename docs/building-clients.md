@@ -28,7 +28,7 @@ Contact only the hosts the user configured. Do not ship a default registry. Keep
 Let users add several (for example public plus internal). On a duplicate tag, the earlier registry wins; make the order visible and editable.
 
 ## Reference implementation
-[Tag Registry Sync](https://github.com/dstaulcu/obsidian-tag-registry) is an Obsidian plugin that implements the behaviour above: three access methods, team picker, preview/apply, conflict handling, optional startup check. Its source is the best worked example of these rules.
+[Tag Registry Client](https://github.com/dstaulcu/obsidian-tag-registry-client) is an Obsidian plugin that implements the behaviour above: three access methods, team picker, preview/apply, conflict handling, optional startup check. Its source is the best worked example of these rules.
 
 ## Ideas for other clients
 See [ideas](ideas.md).

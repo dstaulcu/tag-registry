@@ -4,7 +4,7 @@ title: Facets
 
 # Facets
 
-Every tag is `<facet>/<name>`. The core defines the facets; teams add values under them. Propose a new facet to the core group.
+Every tag is `<facet>/<name>`. The core defines the facets; teams add values under them. The build enforces the list in the `FACETS` constant of `scripts/build-manifest.mjs`, so a new facet is added there as well as described here. Propose a new facet to the core group.
 
 - `area`: the life domain the effort belongs to (home, work, health, fitness, finance, learning). Keep the list small and use one per note or bullet.
 - `with`: who the effort involves. Core holds generic kinds (family, team, customer); named people and organizations belong in a team folder, not core.
