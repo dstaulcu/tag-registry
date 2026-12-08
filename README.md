@@ -1,57 +1,87 @@
 # tag-registry
 
-A shared vocabulary of tags, kept in one repository, so people, teams and automated agents describe their work the same way. Consistent tags let you search, filter and roll up work across notes, tools and teams, at home or at work, without everyone retagging by hand.
+A shared set of tags so people and teams can see how their work and interests relate to each other's.
 
-Any tool can read the registry: it is plain markdown notes plus a JSON manifest. [Obsidian](https://obsidian.md) is the first integration, via the [Tag Registry Client](https://github.com/dstaulcu/obsidian-tag-registry-client) plugin (see the [showcase](docs/showcase.md)), but nothing here depends on it. APIs, MCP tools or internal mirrors may serve the same manifest; this repo is the source.
+A **tag** is a short label you put on a note or task, such as `#tool/github` or `#area/work`. This repository keeps the agreed list of tags, with a one-line meaning for each, so your tags mean the same thing to you, your team and any automated helper. When everyone uses the same names for projects, tools, methods and people, you can see where your work overlaps with other people's, and they can see where theirs overlaps with yours.
 
-**New here?** Read [why a shared tag registry helps](docs/why.md). **Building something?** Start with the [specification](docs/specification.md) and the [docs index](docs/README.md).
+- [For everyday users](#for-everyday-users): what you get and how to start.
+- [For administrators](#for-administrators): how to run a registry for yourself or a team.
+- [For developers](#for-developers): how it works, layout, build and release.
 
-## Facets
+---
 
-Every tag is `<facet>/<name>`. Each facet answers a different question about a piece of work, and the set of facets can grow over time; the manifest's `facets` list is authoritative. Current core facets:
+## For everyday users
 
-| Facet | Tag | Meaning |
+### What it does
+- **One name for one thing.** Everyone writes `#tool/github`, not `#tools/gh` or `#git-hub`, so searches find everything.
+- **Get on the same wavelength.** When two people tag `#technique/job-scheduling`, it is clear they mean the same thing, so you can find who shares your interests and what they are working on.
+- **See how your work relates to others' work, and theirs to yours.** Tag your own activity and you can count how often each project, tool, method and colleague shows up. Others can do the same and compare.
+- **You can see what a tag means.** Each tag has a short definition, so you do not have to guess whether something is a project or a tool.
+- **Work from different people can be combined.** Tags let you roll up notes by goal, project, person or method without retagging by hand.
+- **Your notes stay yours.** The registry never scans or rewrites your notes. Changing tags you already used is something you choose to do.
+- **It is not tied to one app.** Any tool can read the list. [Obsidian](https://obsidian.md) is the first one that does, through the [Tag Registry Client](https://github.com/dstaulcu/obsidian-tag-registry-client) plugin.
+
+Every tag has the form `<kind>/<name>`. The kind says what question the tag answers:
+
+| Kind | Example | What it tells you |
 | --- | --- | --- |
-| area | `#area/<domain>` | Life domain: home, work, health, fitness, finance, learning |
+| area | `#area/<domain>` | Which part of life: home, work, health, fitness, finance, learning |
 | with | `#with/<who>` | Who the effort involves |
 | objective | `#objective/<goal>` | A goal or direction that projects serve |
 | project | `#project/<name>` | A project or initiative, including a trip |
 | technique | `#technique/<capability>` | A capability or method, independent of tool |
 | tool | `#tool/<name>` | A named tool, service, software, product or system you use |
 
-## Layout
-```
-core/
-  facets.md              # defines the facets
-  area/<name>.md         # home, work, health, ...
-  with/<name>.md         # generic kinds only (family, team, customer)
-  technique/<name>.md    # cross-team examples
-  tool/<name>.md
-teams/<team>/                  # teams nest to any depth: teams/<team>/<sub-team>/...
-  team.md                # name, description, level, owners
-  project/<name>.md
-  area/<name>.md         # other facet folders are allowed too, e.g. with/<party>
-  <sub-team>/team.md     # a folder with a team.md is a child team
-.github/CODEOWNERS       # core/ -> core group; each team folder -> that team
-scripts/build-manifest.mjs
-registry.json            # generated manifest (version 2)
-```
-- The core defines the facets and a few cross-team examples. Changes go through the core group.
-- Teams add values under existing facets in their own folder. A new facet must be proposed to the core.
-- Teams model any hierarchy. A team id is its folder path (for example `example-org/example-component`; deeper nesting works the same way) and `level` in `team.md` is free text, so name the tiers whatever your organization does (directorate, center, department, branch, ...). Tags in a team are visible to every team below it. `teams/example-org/` is a placeholder tree: copy it, rename the levels and remove `example: true`.
-- A team tag used by several teams can be promoted into `core/` (move the note, keep the tag name).
+The list of kinds can grow; the registry's manifest (`registry.json`) is the authoritative list.
 
-Each tag is one note named `<name>.md`. The `aliases` front matter equals the tag (for example `["#technique/job-scheduling"]`) so Tag Wrangler treats the note as the tag page.
+A note can carry several tags. For example `#area/work #objective/faster-onboarding #project/new-hire-kit #tool/github` can be rolled up by goal, by project or by tool. For the longer story, read [why a shared tag registry helps](docs/why.md).
 
-## Naming rules
+### Get started
+You need [Obsidian](https://obsidian.md) on a computer (desktop, version 1.4.0 or newer).
+
+1. **Install the plugin.** Follow the install steps in the [Tag Registry Client](https://github.com/dstaulcu/obsidian-tag-registry-client#install) README, then turn it on under Settings → Community plugins.
+2. **Add a registry.** Open Settings → Tag Registry Client and enter the registry's address. To try the example list, use `https://github.com/dstaulcu/tag-registry`. Leave the branch as `main` and the access method as Anonymous HTTPS. The plugin contacts only the addresses you enter.
+3. **Pick your teams (optional).** Press **Fetch teams** and tick any you belong to. The shared core tags are always included.
+4. **Import.** Run **Import / update tags** from the command palette, look over the preview, and press **Apply**. Nothing changes until you do.
+
+First result: one note per tag in a `Tags` folder in your vault, each with its definition. Your tag list and autocomplete now use the shared names.
+
+Want your own list instead? Go to [For administrators](#for-administrators).
+
+---
+
+## For administrators
+
+This section is for whoever sets up and looks after a registry for themselves or a team. You do not need to write code. You edit text notes and run one command.
+
+Nothing here runs on its own except one automatic check on GitHub (see [What runs and what it touches](#what-runs-and-what-it-touches)).
+
+### Set up your own registry
+1. On GitHub, open this repository and choose **Use this template**. This copies the files without the history. Choose **Private** if your list will name real people, customers or internal systems.
+2. Replace the example content:
+   - Keep, edit or remove the sample notes under `core/`.
+   - Copy `teams/example-org/`, rename its folders to match your organization, and delete the `example: true` line in each `team.md`. Placeholder teams marked `example: true` are hidden by clients by default.
+3. Open `.github/CODEOWNERS` and replace the placeholder owners with your real people or groups. One line per team folder.
+4. Install [Node.js](https://nodejs.org) (the automatic check uses version 22), then in the repository folder run `npm run manifest` to build `registry.json`, and commit it.
+5. Give people the repository's address. They enter it in their client, as in [Get started](#get-started).
+
+### Add, change or retire a tag
+Follow [CONTRIBUTING.md](CONTRIBUTING.md). In short: make a branch, add or edit a note, run `npm run manifest`, commit `registry.json`, and open a pull request. CODEOWNERS sends the review to the right people.
+
+- New tags start as `status: proposed`. Set them to `active` once accepted.
+- **Never delete a tag.** Mark it `status: deprecated` and set `replaced_by` to its replacement. Clients show people the replacement and never delete their notes.
+- Facets (the kinds of tag) are decided by the core group. See [For developers](#for-developers) for where to change them.
+
+#### Naming rules
 - Lowercase, hyphen-separated, no spaces.
 - Techniques are named by capability, not tool.
 - Tools are named by the name of the service, software, product or system itself, not by a project that uses it.
 - Named people and organizations go under `teams/<team>/with/`, never in core.
 - Tag names are unique across core and all teams.
-- Never delete a tag. Mark it `status: deprecated` and set `replaced_by`.
 
-## Note format
+#### Note format
+Each tag is one note named `<name>.md`, in the folder for its facet.
+
 ```
 ---
 tag: technique/job-scheduling
@@ -71,17 +101,116 @@ Don't use when: ...                # optional
 Related: [[tool/github]]           # optional
 ```
 
-Only `Definition:` is required. Add `Use when:`, `Don't use when:` or `Related:` lines only when they say something; do not leave them empty.
+Only `Definition:` is required. Add `Use when:`, `Don't use when:` or `Related:` lines only when they say something; do not leave them empty. The `aliases` line equals the tag so Tag Wrangler treats the note as the tag page.
 
-## Manifest (version 2)
+#### Teams
+A team is a folder containing a `team.md`. Teams nest to any depth, and a team's id is its folder path (for example `example-org/example-component`). Tags in a team are visible to every team below it. A tag used by several teams can be promoted into `core/` by moving the note and keeping the tag name.
+
+`team.md` front matter the build reads:
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `name` | folder name | Display name |
+| `description` | empty | One line shown in clients |
+| `level` | empty | Free text for the tier (directorate, department, branch, ...) |
+| `example` | `false` | `true` hides the team in clients by default |
+
+`owners` in `team.md` is for people to read. The build ignores it, so the real review rules live in `.github/CODEOWNERS`.
+
+### Keep it healthy
+- **Automatic check.** The `manifest` workflow runs `npm run check` on every pull request and on pushes to `main`. It fails if a note breaks the rules or `registry.json` is out of date.
+- **Make the check count.** In your GitHub settings, require the `check` status check (the job in the `manifest` workflow) and code-owner review on `main`. Without that, the check is advice, not a gate.
+- **Pull in template improvements (optional).** A repository made from a template does not follow the original. To take later fixes, add it as a second remote and merge when you choose:
+  ```
+  git remote add upstream https://github.com/dstaulcu/tag-registry.git
+  git fetch upstream
+  git merge upstream/main --allow-unrelated-histories
+  ```
+  Expect conflicts on the first merge, because both repositories have a README, CONTRIBUTING.md and sample notes. Resolve them file by file. For `registry.json`, do not merge by hand: finish the other merges, then run `npm run manifest` to regenerate it.
+- **Release.** When the vocabulary changes in a way people will notice, tag a release (`vX.Y`) and add a [CHANGELOG](CHANGELOG.md) entry. See [Release process](#release-process).
+- **Retire a registry.** Delete or archive the repository. Clients keep the notes they already imported and never delete them.
+
+### What runs and what it touches
+- The only code is `scripts/build-manifest.mjs`. It reads the notes in this folder and writes `registry.json`. It does not use the network and does not read anything outside the repository.
+- Nothing is installed on anyone's machine by this repository.
+- The `manifest` workflow on GitHub checks out the repository and runs the same script. It stores no secrets.
+- Clients download `registry.json` and the notes from wherever you host the repository. Anything you commit is as visible as the repository is. Keep personal details and credentials out of a public registry.
+- Everything is off until someone chooses it. The repository has no default subscribers; each client contacts only the addresses its user enters.
+
+### Troubleshooting
+Run `npm run check` and read the first lines of the output.
+
+| Message | What it means | Fix |
+| --- | --- | --- |
+| `registry.json is stale. Run: npm run manifest` | A note changed but the manifest was not rebuilt. | Run `npm run manifest` and commit `registry.json`. |
+| `<path>: tag should be "<facet>/<name>"` | The `tag:` line does not match the folder and file name. | Make `tag:` equal the folder and file name without `.md`. |
+| `<path>: facet should be "<facet>"` | The `facet:` line does not match the folder. | Fix the `facet:` line or move the note. |
+| `<path>: name must be lowercase-hyphenated` | The file name has capitals, spaces or other characters. | Rename to lowercase words joined by hyphens. |
+| `<path>: aliases must be ["#<tag>"]` | The `aliases:` line is missing or different. | Use exactly `aliases: ["#<facet>/<name>"]`. |
+| `<path>: status must be one of active\|proposed\|deprecated` | Missing or unknown status. | Use one of the three values. |
+| `<path>: deprecated tags need replaced_by` | A deprecated tag has no replacement. | Add `replaced_by: <facet>/<name>`. |
+| `<path>: replaced_by "<tag>" does not exist` | The replacement tag is not in the registry. | Add that tag first, or fix the name. |
+| `<path>: tag "<tag>" is already defined in <path>` | The same tag exists twice (for example in core and a team). | Keep one; promote or rename. |
+| `<path>: contains CR characters (use LF)` | Windows line endings. | Save with LF endings. The repository's `.gitattributes` asks Git to use LF. |
+| `core/ is missing` | The script cannot find the `core/` folder. | Run it from the repository root, and keep `core/` in place. |
+| `<folder>: team folder must be lowercase-hyphenated` | A team folder name has capitals, spaces or other characters. | Rename the folder to lowercase words joined by hyphens. |
+| `<folder>: unknown facet folder ... and no team.md` | A folder is neither a facet nor a team. | Rename it to a facet, or add a `team.md`. |
+| `teams/<id>: team.md is missing` | A top-level team folder has no `team.md`. | Add one. |
+
+---
+
+## For developers
+
+### How it works
+A tag is a markdown note. A script reads every note, checks the rules, and writes one JSON file, `registry.json`, that clients download. A GitHub workflow re-runs the same check on every pull request. The [how it works](docs/how-it-works.md) page has sequence diagrams for the two main flows: proposing a tag, and a client importing tags.
+
+Start with the [specification](docs/specification.md) if you are reading the manifest, and [building a client](docs/building-clients.md) if you are writing a client. The [docs index](docs/README.md) lists everything.
+
+### Repo layout
+```
+core/
+  facets.md              # describes the facets
+  area/<name>.md         # home, work, health, ...
+  with/<name>.md         # generic kinds only (family, team, customer)
+  technique/<name>.md    # cross-team examples
+  tool/<name>.md
+teams/<team>/                  # teams nest to any depth: teams/<team>/<sub-team>/...
+  team.md                # name, description, level, owners
+  project/<name>.md
+  area/<name>.md         # other facet folders are allowed too, e.g. with/<party>
+  <sub-team>/team.md     # a folder with a team.md is a child team
+.github/CODEOWNERS       # core/ -> core group; each team folder -> that team
+.github/workflows/manifest.yml   # runs the check
+scripts/build-manifest.mjs
+registry.json            # generated manifest (version 2)
+```
+- The core defines the facets and a few cross-team examples. Changes go through the core group.
+- Teams add values under existing facets in their own folder. A new facet must be proposed to the core.
+- The facet list the build enforces is the `FACETS` constant in `scripts/build-manifest.mjs`, and it is what `registry.json` publishes. `core/facets.md` describes each facet in words. To add a facet, change both.
+
+### Manifest (version 2)
 `registry.json` is generated by `npm run manifest` and checked in CI (`npm run check`). It contains:
 - `facets`: the facet names.
 - `teams`: `{ id, name, description, level, parent, example }` for each team. `parent` is the parent team id (or null) so tools can show a hierarchy picker and inherit parent tags; tools should hide teams with `example: true`.
 - `tags`: `{ tag, facet, source, status, replaced_by, aliases, definition, path, hash }` for every tag. `source` is `core` or the team id; `hash` is the sha256 of the note.
 
-Consumers fetch the manifest over HTTPS, keep the core plus the teams they chose, and may merge more than one source in this format (for example an internal or private registry that needs authentication).
+Consumers fetch the manifest over HTTPS, keep the core plus the teams they chose, and may merge more than one source in this format (for example an internal or private registry that needs authentication). The full contract is in the [specification](docs/specification.md).
 
-## Stage two: federation
+### Build and test
+Requires Node.js (CI uses 22). There are no dependencies to install.
+
+| Command | What it does |
+| --- | --- |
+| `npm run manifest` | Validates every note and rewrites `registry.json`. |
+| `npm run check` | Validates every note and fails if `registry.json` is not up to date. This is the only automated test, and the one CI runs. |
+
+### Release process
+1. Land changes on `main` through pull requests (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+2. When the vocabulary changes in a way users will notice, add a [CHANGELOG](CHANGELOG.md) entry. Start it with one plain sentence for users, then the technical detail.
+3. Tag the release `vX.Y`. Nothing is published automatically; the tag marks a point in history that clients can pin to as a branch or tag.
+4. Check that the repo description, this README and the diagrams in [how it works](docs/how-it-works.md) still match what changed since the last tag.
+
+### Stage two: federation
 If one repo is outgrown, each team gets its own repo from a template. The core repo keeps the facets and a list of team repo locations, and an aggregator still produces one combined manifest in the format above, so consuming tools do not change.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to propose a tag.

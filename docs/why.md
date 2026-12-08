@@ -3,8 +3,11 @@
 ## The problem
 Tags drift. One vault says `#tool/github`, another `#tools/gh`, a third `#git-hub`. A team of ten people ends up with ten vocabularies, so nothing can be rolled up, searched across vaults, or handed to an agent with confidence. Meaning drifts too: nobody remembers whether `#project/data-lake` was a project or a tool.
 
+## The goal: the same wavelength
+A shared tag is more than a search term. When you and a colleague both use `#technique/job-scheduling`, you know you mean the same thing, so each of you can see where your work and interests overlap with the other's. Tag your own activity and you can count how often each project, tool, method and colleague appears in it. Others can do the same, and the counts can be compared both ways: how your work relates to theirs, and theirs to yours. The registry supplies the shared names; whatever reads the tags does the counting and comparing.
+
 ## What the registry does
-It is one repository that is the source of truth for the vocabulary. Every tag is a small note with a definition, a status and an owner. Clients copy the tags you subscribe to into the place you work (the first one, the [Tag Registry Sync](https://github.com/dstaulcu/obsidian-tag-registry) Obsidian plugin, imports them into a vault), so your tag pane, autocomplete and agents all see the same names and the same definitions.
+It is one repository that is the source of truth for the vocabulary. Every tag is a small note with a definition, a status and an owner. Clients copy the tags you subscribe to into the place you work (the first one, the [Tag Registry Client](https://github.com/dstaulcu/obsidian-tag-registry-client) Obsidian plugin, imports them into a vault), so your tag pane, autocomplete and agents all see the same names and the same definitions.
 
 ## Facets as a query model
 Every tag is `<facet>/<name>`. Each facet answers a different question, so a single note can carry several and you can slice work along any of them. The table lists the current core facets; the set can grow, and the manifest's `facets` list is authoritative.
