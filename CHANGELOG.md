@@ -1,10 +1,10 @@
 # Changelog
 
-Each entry starts with one plain sentence for users, then the technical detail. No release has been tagged yet, so everything so far is listed under Unreleased. Dates come from the git history.
+Each entry starts with one plain sentence for users, then the technical detail. Dates come from the git history.
 
-## Unreleased
+## v0.1 (2026-12-09), the first tagged release
 
-**Summary:** The README now speaks to everyday users first, then administrators, then developers, and a new page shows how the pieces work together.
+**Summary:** You can now tag organizations, teams and people, teams can record time-boxed priorities, and the README explains the registry for everyday users, administrators and developers in turn.
 
 Priority efforts: a team can now record a time-boxed priority (a window of dates and the existing tags it points at) in a `priorities/` folder, and the manifest lists them in a new optional `priorities` field. The build checks status, dates, goal and tag references, but never compares dates with today. Manifest `version` stays 2.
 
