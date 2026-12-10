@@ -26,11 +26,16 @@ Every tag has the form `<kind>/<name>`. The kind says what question the tag answ
 | Kind | Example | What it tells you |
 | --- | --- | --- |
 | area | `#area/<domain>` | Which part of life: home, work, health, fitness, finance, learning |
-| with | `#with/<who>` | Who the effort involves |
+| with | `#with/<who>` | Who the effort involves, as a kind of person (family, team, customer) |
 | objective | `#objective/<goal>` | A goal or direction that projects serve |
 | project | `#project/<name>` | A project or initiative, including a trip |
 | technique | `#technique/<capability>` | A capability or method, independent of tool |
 | tool | `#tool/<name>` | A named tool, service, software, product or system you use |
+| org | `#org/<name>` | A named organization the effort is for or about |
+| team | `#team/<name>` | A named team inside one organization; its note names the org |
+| person | `#person/<name>` | A named individual you keep notes about (never shared) |
+
+Organizations, teams and people chain: a team tag's note names its parent organization (`org: org/<name>`), so a note tagged with a team needs no org tag, and a person's page may list their teams (`teams: [...]`). Tags alone still work for tools that ignore the chain. See [core/facets.md](core/facets.md).
 
 The list of kinds can grow; the registry's manifest (`registry.json`) is the authoritative list.
 
@@ -76,7 +81,9 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md). In short: make a branch, add or edit 
 - Lowercase, hyphen-separated, no spaces.
 - Techniques are named by capability, not tool.
 - Tools are named by the name of the service, software, product or system itself, not by a project that uses it.
-- Named people and organizations go under `teams/<team>/with/`, never in core.
+- Each part of a tag matches `^[a-z0-9]+(-[a-z0-9]+)*$`: lowercase letters and digits joined by single hyphens, so no trailing hyphen. `npm run check` enforces it.
+- Named organizations, teams and people go under `org/`, `team/` and `person/` in a team folder, never in core. Hand-curate only what a directory service can't supply. Real people belong in a private registry or local tag pages, not a shared one.
+- A team tag names its parent organization in front matter: `org: org/<name>`. Aliases are for spelling, never for hierarchy.
 - Tag names are unique across core and all teams.
 
 #### Note format
@@ -90,6 +97,7 @@ facet: technique
 status: active        # active | proposed | deprecated
 replaced_by:          # for deprecated tags
 owner: core   # core, or the owning team id
+org:          # team tags only: org/<name> of the parent organization
 ---
 
 # technique/job-scheduling
@@ -154,6 +162,8 @@ Run `npm run check` and read the first lines of the output.
 | `<path>: contains CR characters (use LF)` | Windows line endings. | Save with LF endings. The repository's `.gitattributes` asks Git to use LF. |
 | `core/ is missing` | The script cannot find the `core/` folder. | Run it from the repository root, and keep `core/` in place. |
 | `<folder>: team folder must be lowercase-hyphenated` | A team folder name has capitals, spaces or other characters. | Rename the folder to lowercase words joined by hyphens. |
+| `<path>: <facet> values belong in a team folder, not core` | A facet whose values teams own (org, team, person, objective, project) has a note under `core/`. | Move the note into a team folder. |
+| `<path>: a team tag needs org: org/<name> naming its parent organization` | A `team/` note has no valid `org:` front-matter line. | Add `org: org/<name>` using a lowercase-hyphenated name. |
 | `<folder>: unknown facet folder ... and no team.md` | A folder is neither a facet nor a team. | Rename it to a facet, or add a `team.md`. |
 | `teams/<id>: team.md is missing` | A top-level team folder has no `team.md`. | Add one. |
 
@@ -177,7 +187,7 @@ core/
 teams/<team>/                  # teams nest to any depth: teams/<team>/<sub-team>/...
   team.md                # name, description, level, owners
   project/<name>.md
-  area/<name>.md         # other facet folders are allowed too, e.g. with/<party>
+  area/<name>.md         # other facet folders are allowed too, e.g. org/<name>, team/<name>
   <sub-team>/team.md     # a folder with a team.md is a child team
 .github/CODEOWNERS       # core/ -> core group; each team folder -> that team
 .github/workflows/manifest.yml   # runs the check
@@ -186,13 +196,14 @@ registry.json            # generated manifest (version 2)
 ```
 - The core defines the facets and a few cross-team examples. Changes go through the core group.
 - Teams add values under existing facets in their own folder. A new facet must be proposed to the core.
-- The facet list the build enforces is the `FACETS` constant in `scripts/build-manifest.mjs`, and it is what `registry.json` publishes. `core/facets.md` describes each facet in words. To add a facet, change both.
+- The facet list the build enforces is the `FACET_INFO` table in `scripts/build-manifest.mjs` (`FACETS` is derived from it), and it is what `registry.json` publishes in `facets` and `facetInfo`. `core/facets.md` describes each facet in words. To add a facet, change both.
 
 ### Manifest (version 2)
 `registry.json` is generated by `npm run manifest` and checked in CI (`npm run check`). It contains:
 - `facets`: the facet names.
+- `facetInfo`: per facet, `{ description, values, person, shareable }`: who owns its values (`core`, `teams` or `core-and-teams`), whether it is about people, and whether its values may be proposed to a team registry.
 - `teams`: `{ id, name, description, level, parent, example }` for each team. `parent` is the parent team id (or null) so tools can show a hierarchy picker and inherit parent tags; tools should hide teams with `example: true`.
-- `tags`: `{ tag, facet, source, status, replaced_by, aliases, definition, path, hash }` for every tag. `source` is `core` or the team id; `hash` is the sha256 of the note.
+- `tags`: `{ tag, facet, source, status, replaced_by, aliases, definition, path, hash }` for every tag, plus `org` (the parent organization) on `team/` tags. `source` is `core` or the team id; `hash` is the sha256 of the note.
 
 Consumers fetch the manifest over HTTPS, keep the core plus the teams they chose, and may merge more than one source in this format (for example an internal or private registry that needs authentication). The full contract is in the [specification](docs/specification.md).
 

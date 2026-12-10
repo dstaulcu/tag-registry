@@ -11,4 +11,4 @@ owner: example-org/example-component
 
 Definition: Placeholder project owned by a team. Replace with a real project.
 
-Related: [[objective/example-objective]], [[with/example-partner]], [[tool/example-service]], [[tool/github]], [[tool/obsidian]]
+Related: [[objective/example-objective]], [[team/example-team]], [[with/example-partner]], [[tool/example-service]], [[tool/github]], [[tool/obsidian]]

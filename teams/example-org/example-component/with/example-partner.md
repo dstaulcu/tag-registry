@@ -9,4 +9,4 @@ owner: example-org/example-component
 
 # with/example-partner
 
-Definition: Placeholder for a named person or organization. Named parties belong in a team folder, not core.
+Definition: Placeholder for a kind of party specific to this team, such as a partner program. A named organization, team or person uses org/, team/ or person/ instead.

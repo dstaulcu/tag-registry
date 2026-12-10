@@ -6,14 +6,16 @@ Each entry starts with one plain sentence for users, then the technical detail. 
 
 **Summary:** The README now speaks to everyday users first, then administrators, then developers, and a new page shows how the pieces work together.
 
+Facets: new `org`, `team` and `person` kinds of tag (named organizations, teams and individuals), a `facetInfo` map in `registry.json` describing each facet, and build checks for team-owned facets and team-to-org links.
+
 Documentation:
 - README restructured into three layers (users, administrators, developers). Existing content was moved, not removed.
 - Rewrote the README opening around people and teams seeing how their work and interests relate, and added a matching section to `docs/why.md` and two ideas to `docs/ideas.md`.
 - Added `docs/how-it-works.md` with sequence diagrams for proposing a tag and for a client importing tags.
 - Added troubleshooting for every message `npm run check` can print.
 - Fixed links in `docs/why.md` and `docs/building-clients.md` that pointed to the old plugin name and repository; they now point to Tag Registry Client.
-- Updated `core/facets.md` and `docs/specification.md` to say the facet list is set by `FACETS` in `scripts/build-manifest.mjs`.
-- Documented that the facet list the build enforces is the `FACETS` constant in `scripts/build-manifest.mjs`, in `README.md` and `CONTRIBUTING.md`.
+- Updated `core/facets.md` and `docs/specification.md` to say the facet list is set by the facet table in `scripts/build-manifest.mjs`.
+- Documented that the facet list the build enforces is the `FACET_INFO` table in `scripts/build-manifest.mjs`, in `README.md` and `CONTRIBUTING.md`.
 
 ## Before this file (2026-10-27 to 2026-11-07)
 

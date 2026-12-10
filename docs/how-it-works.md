@@ -48,6 +48,8 @@ What the script checks, from `scripts/build-manifest.mjs`:
 - The name is lowercase and hyphenated, and `aliases` is exactly `["#<tag>"]`.
 - `status` is `active`, `proposed` or `deprecated`; a deprecated tag names an existing `replaced_by`.
 - A tag is defined once across core and all teams, and files use LF line endings.
+- Values of team-owned facets (org, team, person, objective, project) are not placed under `core/`.
+- A `team/` tag names its parent organization in `org: org/<name>`.
 - Folders under `core/` are facets; folders under a team are facets or child teams (they hold a `team.md`).
 
 ## 2. A client importing tags
