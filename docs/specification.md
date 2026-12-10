@@ -16,7 +16,7 @@ registry.json                          # generated manifest
 - A tag is one markdown note. Its tag is `<facet>/<name>`, taken from the folder and file name.
 - `core/` holds the facets and tags shared by everyone. A folder directly under `core/` MUST be a facet.
 - A folder under `teams/` (or under another team) that contains a `team.md` is a team. Its **id is its folder path** below `teams/`, for example `example-org/example-component`. A folder in a team that is neither a facet nor a team (no `team.md`) is an error.
-- Facets are defined by the registry and listed in the manifest. Teams add values under existing facets; they cannot add facets.
+- Facets are defined by the registry and listed in the manifest. In the reference producer the list is the `FACET_INFO` table in `scripts/build-manifest.mjs` (`FACETS` is derived from it); `core/facets.md` describes each one. Teams add values under existing facets; they cannot add facets.
 - A facet whose values are owned by teams (`facetInfo[facet].values` is `teams`) MUST NOT have a folder under `core/`.
 
 ## 2. Tag notes
