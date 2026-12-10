@@ -19,7 +19,8 @@ A client reads a registry and puts its tags somewhere useful: a note-taking vaul
 - Never silently overwrite a local edit. Default to keeping the user's version and offer "use theirs" and "save theirs as a copy".
 - Never delete a note because a tag or team disappeared upstream. Report it.
 - Treat `status: deprecated` as a prompt, not an action: show the `replaced_by` tag, and make rewriting existing notes opt-in.
-- Hide teams with `example: true` unless the user asks.
+- Hide teams with `example: true` unless the user asks. Hide their priority efforts too.
+- Priority efforts (`priorities` in the manifest) are optional. If you show them, treat an effort as current only when `status` is `active` and today falls between `starts` and `ends`; the registry never checks the date. A user on several teams may need a choice of which team's efforts to show.
 
 ## Privacy
 Contact only the hosts the user configured. Do not ship a default registry. Keep tokens out of logs, notices and diagnostics, and store them in the platform's secret storage when it exists.

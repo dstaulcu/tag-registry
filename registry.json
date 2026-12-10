@@ -85,6 +85,23 @@
       "example": true
     }
   ],
+  "priorities": [
+    {
+      "team": "example-org/example-component",
+      "effort": "example-effort",
+      "status": "planned",
+      "starts": "2027-01-04",
+      "ends": "2027-04-04",
+      "tags": [
+        "objective/example-objective",
+        "project/example-project"
+      ],
+      "target_share": 40,
+      "goal": "Placeholder priority for one 90-day window. Replace with a real effort.",
+      "path": "teams/example-org/example-component/priorities/example-effort.md",
+      "hash": "46d40eb1636c3ee77344b8afa6020b6e9ec034d85e5e754695807ce7e0e51cf6"
+    }
+  ],
   "tags": [
     {
       "tag": "area/finance",
