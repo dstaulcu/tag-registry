@@ -6,6 +6,8 @@
 4. Open a pull request (merge request on GitLab). CI runs `npm run check`. CODEOWNERS routes review to the core group or the team.
 5. Accepted tags are set to `active`. Tag a release (`vX.Y`) when the vocabulary changes significantly.
 
+Priority efforts: a team records a time-boxed priority as a note in `teams/<team>/priorities/<effort>.md` that points at existing tags (see the README and specification section 2a). Editing an active effort is allowed, but closing it and starting a new one keeps history comparable. Set an effort to `closed` when its window ends; the check does not do it for you.
+
 Deprecating: set `status: deprecated` and `replaced_by: <facet>/<name>`. Never delete a note.
 
 Showcase: add an entry to `docs/showcase.md` by pull request, in the format described there.

@@ -6,6 +6,8 @@ Each entry starts with one plain sentence for users, then the technical detail. 
 
 **Summary:** The README now speaks to everyday users first, then administrators, then developers, and a new page shows how the pieces work together.
 
+Priority efforts: a team can now record a time-boxed priority (a window of dates and the existing tags it points at) in a `priorities/` folder, and the manifest lists them in a new optional `priorities` field. The build checks status, dates, goal and tag references, but never compares dates with today. Manifest `version` stays 2.
+
 Facets: new `org`, `team` and `person` kinds of tag (named organizations, teams and individuals), a `facetInfo` map in `registry.json` describing each facet, and build checks for team-owned facets and team-to-org links.
 
 Documentation:

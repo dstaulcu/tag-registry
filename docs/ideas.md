@@ -4,6 +4,7 @@ Starting points, from simple to ambitious.
 
 - **Find people who share your interests.** Count the `#technique/` and `#tool/` tags in your notes, then look for others whose counts overlap. It shows who to ask and who is working on what you care about.
 - **Compare activity both ways.** Put two people's tag counts side by side, for example by project or colleague, to see where their work meets and where it does not.
+- **Team priorities in the picker.** Pin the tags of a team's active priority efforts so people tag that work deliberately, then compare the share of a week's notes on those tags with the effort's `target_share`.
 - **Weekly review by area.** Filter a week of daily notes by `#area/home` and `#area/work` to see where time went.
 - **Objective rollups.** Have a scheduled agent collect every note tagged `#objective/<name>` and write a status page for the person who owns that goal. The `Related:` line in an objective note lists the projects that serve it.
 - **Technique communities.** Search `#technique/<name>` across vaults to find who has done something before.
