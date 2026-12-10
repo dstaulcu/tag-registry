@@ -72,8 +72,8 @@ Rules the producer enforces:
 - `effort` equals the file name, and is lowercase and hyphenated. An effort name is unique within its team because it is the file name.
 - `status` is `planned`, `active` or `closed`. A closed effort stays for history.
 - `starts` and `ends` are real dates as `YYYY-MM-DD`, and `ends` is not before `starts`. The producer never compares them with today's date, so the same repository gives the same answer on any day. Deciding whether a window includes today is the consumer's job.
-- `tags` is a non-empty list of existing tags that the team can see (core, the team itself, and the teams above it). A tag that is `deprecated` is accepted only when the effort is `closed`.
-- `target_share`, when present, is a whole number from 0 to 100.
+- `tags` is a non-empty list, without repeats, of existing tags that the team can see (core, the team itself, and the teams above it). A tag that is `deprecated` is accepted only when the effort is `closed`.
+- `target_share`, when the key is present, is a whole number from 0 to 100; an empty value is an error.
 - `Goal:` is a non-empty line.
 - Notes use LF line endings.
 

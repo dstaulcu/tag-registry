@@ -196,6 +196,8 @@ Run `npm run check` and read the first lines of the output.
 | `<path>: tag "<tag>" does not exist` or `is not visible to team <id>` | The effort names a tag that is missing or belongs to an unrelated team. | Fix the name, or promote the tag into core or a parent team. |
 | `<path>: tag "<tag>" is deprecated; use <tag> or close the effort` | An open effort points at a deprecated tag. | Point at the replacement, or set the effort to `closed`. |
 | `<path>: target_share must be a whole number from 0 to 100` | Not a whole percentage. | Use a number such as 40. |
+| `<path>: tags lists the same tag twice` | A tag is repeated in an effort. | Remove the duplicate. |
+| `<folder>: priorities is a reserved folder name and cannot be a team` | A team folder is named `priorities`, or a `team.md` sits inside a `priorities/` folder. | Rename the team folder, or move `team.md` out. |
 | `<path>: needs a Goal: line` | The effort has no goal. | Add a line starting `Goal:`. |
 | `<folder>/priorities: priority efforts belong in a team folder, not core` | A `priorities/` folder sits under `core/`. | Move it into a team folder. |
 | `<folder>: unknown facet folder ... and no team.md` | A folder is neither a facet nor a team. | Rename it to a facet, or add a `team.md`. |

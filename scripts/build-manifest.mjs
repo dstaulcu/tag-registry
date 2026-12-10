@@ -36,14 +36,15 @@ function frontMatter(text) {
   return meta;
 }
 
-function aliasList(text) {
-  const m = /^aliases:\s*\[(.*)\]\s*$/m.exec(text);
-  return m ? [...m[1].matchAll(/"([^"]+)"|'([^']+)'/g)].map((x) => x[1] ?? x[2]) : [];
+// A one-line list such as `key: ["a", "b"]  # comment`, read from the front matter only. Null when absent.
+function listField(text, key) {
+  const block = /^---\n([\s\S]*?)\n---/.exec(text)?.[1] ?? '';
+  const m = new RegExp(`^${key}:\\s*\\[(.*?)\\]\\s*(?:#.*)?$`, 'm').exec(block);
+  return m ? [...m[1].matchAll(/"([^"]+)"|'([^']+)'/g)].map((x) => x[1] ?? x[2]) : null;
 }
 
-function listField(text, key) {
-  const m = new RegExp(`^${key}:\\s*\\[(.*)\\]\\s*$`, 'm').exec(text);
-  return m ? [...m[1].matchAll(/"([^"]+)"|'([^']+)'/g)].map((x) => x[1] ?? x[2]) : null;
+function aliasList(text) {
+  return listField(text, 'aliases') ?? [];
 }
 
 function isoDate(v) {
@@ -113,7 +114,8 @@ function scan(source, baseDir, baseRel, isTeam) {
 // Priority efforts: time-boxed team priorities that point at existing tags. Dates are checked for form only,
 // never against today, so the check gives the same answer on any day. Tag references are checked after the full scan.
 function scanPriorities(team, dir, rel) {
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
+  if (existsSync(join(dir, 'team.md'))) errors.push(`${rel}: priorities is a reserved folder name and cannot be a team`);
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'team.md').sort()) {
     const path = `${rel}/${file}`;
     const text = readFileSync(join(dir, file), 'utf8');
     const effort = file.slice(0, -3);
@@ -127,8 +129,9 @@ function scanPriorities(team, dir, rel) {
     if (isoDate(meta.starts) && isoDate(meta.ends) && meta.ends < meta.starts) errors.push(`${path}: ends must not be before starts`);
     const tagList = listField(text, 'tags');
     if (!tagList || tagList.length === 0) errors.push(`${path}: tags must be a non-empty list such as ["project/example"]`);
+    if (tagList && new Set(tagList).size !== tagList.length) errors.push(`${path}: tags lists the same tag twice`);
     let share = null;
-    if (meta.target_share) {
+    if ('target_share' in meta) {
       share = /^\d+$/.test(meta.target_share) ? Number(meta.target_share) : NaN;
       if (!(share >= 0 && share <= 100)) errors.push(`${path}: target_share must be a whole number from 0 to 100`);
     }
@@ -171,7 +174,8 @@ else scan('core', join(root, 'core'), 'core', false);
 const teamsDir = join(root, 'teams');
 if (existsSync(teamsDir)) {
   for (const id of readdirSync(teamsDir).filter((d) => statSync(join(teamsDir, d)).isDirectory()).sort()) {
-    if (!existsSync(join(teamsDir, id, 'team.md'))) errors.push(`teams/${id}: team.md is missing`);
+    if (id === 'priorities') errors.push('teams/priorities: priorities is a reserved folder name and cannot be a team');
+    else if (!existsSync(join(teamsDir, id, 'team.md'))) errors.push(`teams/${id}: team.md is missing`);
     else addTeam(join(teamsDir, id), `teams/${id}`, null);
   }
 }
@@ -198,7 +202,9 @@ for (const p of priorities) {
     else if (t.status === 'deprecated' && p.status !== 'closed') errors.push(`${p.path}: tag "${tag}" is deprecated; use ${t.replaced_by} or close the effort`);
   }
 }
-priorities.sort((a, b) => `${a.team}/${a.effort}`.localeCompare(`${b.team}/${b.effort}`));
+// Code-unit order, like the readdir sorts above, so every machine writes the same bytes.
+const effortKey = (p) => `${p.team}/${p.effort}`;
+priorities.sort((a, b) => (effortKey(a) < effortKey(b) ? -1 : effortKey(a) > effortKey(b) ? 1 : 0));
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
