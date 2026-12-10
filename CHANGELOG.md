@@ -2,7 +2,7 @@
 
 Each entry starts with one plain sentence for users, then the technical detail. Dates come from the git history.
 
-## v0.1 (2026-12-09), the first tagged release
+## 0.2.0 (2026-12-09)
 
 **Summary:** You can now tag organizations, teams and people, teams can record time-boxed priorities, and the README explains the registry for everyday users, administrators and developers in turn.
 

@@ -158,7 +158,7 @@ Organizations, teams and people chain. A client MAY treat a note tagged with a `
 - Adding a tag, team, facet or priority effort does not change `version`. The `priorities` list is an optional field that older clients ignore.
 - Adding an optional manifest field does not change `version`. Clients MUST ignore fields they do not know.
 - Removing or renaming a manifest field, or changing how `hash` is computed, bumps `version`.
-- Vocabulary changes are tagged as repository releases (`vX.Y`).
+- Vocabulary changes are tagged as repository releases (`X.Y.Z`).
 
 ## 6. Federation
 

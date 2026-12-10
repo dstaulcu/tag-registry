@@ -4,7 +4,7 @@
 2. Add or edit a note under `core/<facet>/` (core group only) or `teams/<team>/<facet>/` following the README naming rules. New tags start as `status: proposed`. A new team (or sub-team, nested inside its parent) needs a `team.md` and a CODEOWNERS line.
 3. Run `npm run manifest` and commit the updated `registry.json`.
 4. Open a pull request (merge request on GitLab). CI runs `npm run check`. CODEOWNERS routes review to the core group or the team.
-5. Accepted tags are set to `active`. Tag a release (`vX.Y`) when the vocabulary changes significantly.
+5. Accepted tags are set to `active`. Tag a release (`X.Y.Z`, for example `0.2.0`) when the vocabulary changes significantly.
 
 Priority efforts: a team records a time-boxed priority as a note in `teams/<team>/priorities/<effort>.md` that points at existing tags (see the README and specification section 2a). Editing an active effort is allowed, but closing it and starting a new one keeps history comparable. Set an effort to `closed` when its window ends; the check does not do it for you.
 

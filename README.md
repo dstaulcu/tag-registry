@@ -159,7 +159,7 @@ A team is a folder containing a `team.md`. Teams nest to any depth, and a team's
   git merge upstream/main --allow-unrelated-histories
   ```
   Expect conflicts on the first merge, because both repositories have a README, CONTRIBUTING.md and sample notes. Resolve them file by file. For `registry.json`, do not merge by hand: finish the other merges, then run `npm run manifest` to regenerate it.
-- **Release.** When the vocabulary changes in a way people will notice, tag a release (`vX.Y`) and add a [CHANGELOG](CHANGELOG.md) entry. See [Release process](#release-process).
+- **Release.** When the vocabulary changes in a way people will notice, tag a release (`X.Y.Z`, for example `0.2.0`) and add a [CHANGELOG](CHANGELOG.md) entry. See [Release process](#release-process).
 - **Retire a registry.** Delete or archive the repository. Clients keep the notes they already imported and never delete them.
 
 ### What runs and what it touches
@@ -256,7 +256,7 @@ Requires Node.js (CI uses 22). There are no dependencies to install.
 ### Release process
 1. Land changes on `main` through pull requests (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 2. When the vocabulary changes in a way users will notice, add a [CHANGELOG](CHANGELOG.md) entry. Start it with one plain sentence for users, then the technical detail.
-3. Tag the release `vX.Y`. Nothing is published automatically; the tag marks a point in history that clients can pin to as a branch or tag.
+3. Tag the release `X.Y.Z` (for example `0.2.0`, with no leading v, like the earlier `0.1.0`). Nothing is published automatically; the tag marks a point in history that clients can pin to as a branch or tag.
 4. Check that the repo description, this README and the diagrams in [how it works](docs/how-it-works.md) still match what changed since the last tag.
 
 ### Stage two: federation
