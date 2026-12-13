@@ -22,5 +22,10 @@ Sites, vaults, plugins and write-ups that show effective or creative use of a ta
 - Shows: a placeholder two-tier team tree with a sample objective, project, partner and tool.
 - Facets: `objective`, `project`, `with`, `tool`.
 
+### PM Agentic AI framework
+- Link: https://github.com/dstaulcu/pm-agentic-ai-framework
+- Shows: an interactive project page where every card (one building block of agentic AI) carries a registry tag, so notes and issues tagged the same way roll up to the card.
+- Facets: `technique`.
+
 ## Add yours
 Open a pull request that adds an entry in the format above. Links should point to something public that works.

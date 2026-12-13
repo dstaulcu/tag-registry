@@ -182,6 +182,84 @@
       "hash": "c879cd569887d2bb7ba7a7db989ad60dfff42d12aaa27e38f48aa6fd102a6bfa"
     },
     {
+      "tag": "technique/agent-coordination",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/agent-coordination"
+      ],
+      "definition": "Agents exchanging messages and status so their work fits together.",
+      "path": "core/technique/agent-coordination.md",
+      "hash": "2f4438040f7f2236258875611ed3bfc57c4b61c6912426740d7c962f3b6af363"
+    },
+    {
+      "tag": "technique/agent-handoff",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/agent-handoff"
+      ],
+      "definition": "Passing a task and its context cleanly between agents or between an agent and a person.",
+      "path": "core/technique/agent-handoff.md",
+      "hash": "c0c001fe87e83113c794f42325c4fe96b32b3078a9872da9ed6ab89976a34cdc"
+    },
+    {
+      "tag": "technique/agent-marketplaces",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/agent-marketplaces"
+      ],
+      "definition": "Sharing and finding agents, plugins and skills through marketplaces with clear contracts.",
+      "path": "core/technique/agent-marketplaces.md",
+      "hash": "cd47d73579f1ac9638cfcb3d14ff54e9e893fb711763d5f9073c685d2347e023"
+    },
+    {
+      "tag": "technique/agent-memory",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/agent-memory"
+      ],
+      "definition": "Giving an agent short-term and long-term memory it can read and write.",
+      "path": "core/technique/agent-memory.md",
+      "hash": "fb8a87e3a5acb658a22d4bd27a3a3d18c8dce0272033dfe9af4c3bfe0b3b4343"
+    },
+    {
+      "tag": "technique/agent-planning",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/agent-planning"
+      ],
+      "definition": "An agent planning its steps before acting, using methods such as ReAct or chain of thought.",
+      "path": "core/technique/agent-planning.md",
+      "hash": "0097d4ddcc978d37319fae0b1e85048c325381eedabfd6e78eec52d246398eba"
+    },
+    {
+      "tag": "technique/agent-protocols",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/agent-protocols"
+      ],
+      "definition": "Standard protocols for agents to reach tools, data or other agents.",
+      "path": "core/technique/agent-protocols.md",
+      "hash": "f67a8b8e3d6a891d0c0de61e852d0f8e25754a31a088b33c0bbbca890cc25a54"
+    },
+    {
       "tag": "technique/agent-scheduling",
       "facet": "technique",
       "source": "core",
@@ -193,6 +271,214 @@
       "definition": "Scheduled or agentic automation jobs and agent workflows.",
       "path": "core/technique/agent-scheduling.md",
       "hash": "abf3075dbf2690df824376ede063ba5fe75510eb8e6b4692cde0964704f20196"
+    },
+    {
+      "tag": "technique/ai-frameworks",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/ai-frameworks"
+      ],
+      "definition": "Choosing and running the frameworks and runtimes that host models and agents.",
+      "path": "core/technique/ai-frameworks.md",
+      "hash": "174aba8d6a6c906190ca12246f22a3566bf3df45533faa541231cf89699f1467"
+    },
+    {
+      "tag": "technique/ai-guardrails",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/ai-guardrails"
+      ],
+      "definition": "Policies and controls that keep AI and agents within safe, approved limits.",
+      "path": "core/technique/ai-guardrails.md",
+      "hash": "24a53009596303ade41666dc225e5b71e7bf779a98cabfa04a1acb3f458badca"
+    },
+    {
+      "tag": "technique/attention-mechanisms",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/attention-mechanisms"
+      ],
+      "definition": "Letting a model weigh which parts of its input matter most for each output.",
+      "path": "core/technique/attention-mechanisms.md",
+      "hash": "5350b82dbc01341c0b5333a7292880fdefcba4cba53e9ab887644d018197ea2a"
+    },
+    {
+      "tag": "technique/audio-generation",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/audio-generation"
+      ],
+      "definition": "Generating audio, music or sound effects with a model.",
+      "path": "core/technique/audio-generation.md",
+      "hash": "fc294d1c29723687f723fd8baf920160c77ac15f19c638b524b0558ef6a7b420"
+    },
+    {
+      "tag": "technique/autonomous-execution",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/autonomous-execution"
+      ],
+      "definition": "An agent carrying out a task end to end without step-by-step direction.",
+      "path": "core/technique/autonomous-execution.md",
+      "hash": "77672f287998ded9c6013e56c3273680a07edb7f4a57cedc0461daf3be541cb1"
+    },
+    {
+      "tag": "technique/code-generation",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/code-generation"
+      ],
+      "definition": "Having a model write, change or explain source code.",
+      "path": "core/technique/code-generation.md",
+      "hash": "51f99e6eda213e3aa1649d15cbf86dbe6202c51464785518a4aa5fb255f670a2"
+    },
+    {
+      "tag": "technique/context-management",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/context-management"
+      ],
+      "definition": "Choosing what an agent sees in its working context, including state and history.",
+      "path": "core/technique/context-management.md",
+      "hash": "30270d60ea2f50caf9c96885a3499a77835ffe0e99866b96ff9a11ced8f10334"
+    },
+    {
+      "tag": "technique/convolutional-networks",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/convolutional-networks"
+      ],
+      "definition": "Neural networks that learn spatial patterns, mostly in images.",
+      "path": "core/technique/convolutional-networks.md",
+      "hash": "20402802f260101bb7b64aade8ec3f9dfa2e9fb71df7366d03422cad75826b8b"
+    },
+    {
+      "tag": "technique/cost-management",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/cost-management"
+      ],
+      "definition": "Tracking and limiting the tokens, money and compute that AI work uses.",
+      "path": "core/technique/cost-management.md",
+      "hash": "83e3a65902067256a58a8bb5a6c844ee860b30f05df4b2cd141c141f550d8267"
+    },
+    {
+      "tag": "technique/deep-belief-networks",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/deep-belief-networks"
+      ],
+      "definition": "Stacked generative neural networks trained layer by layer.",
+      "path": "core/technique/deep-belief-networks.md",
+      "hash": "498bd0e3e4b01e393a2d5e97865d2ac7175348e31f2e02eea35d6c5a100031e2"
+    },
+    {
+      "tag": "technique/dynamic-tooling",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/dynamic-tooling"
+      ],
+      "definition": "An agent finding, choosing or building the tools it needs while it works.",
+      "path": "core/technique/dynamic-tooling.md",
+      "hash": "f90f6665dfbc67f0404d1d127152fbae970c78c7359cb55b2b705100407fa4d1"
+    },
+    {
+      "tag": "technique/failure-recovery",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/failure-recovery"
+      ],
+      "definition": "Detecting a failed step and replanning or retrying to finish the task.",
+      "path": "core/technique/failure-recovery.md",
+      "hash": "143b44662c0d838ba95ed504c063768510117e806f3dafd0c02b332b6d71535c"
+    },
+    {
+      "tag": "technique/feedback-loops",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/feedback-loops"
+      ],
+      "definition": "Measuring agent output with evaluators or reviews and feeding the results back.",
+      "path": "core/technique/feedback-loops.md",
+      "hash": "4f49f7ba9260ca07db239509bbd09e75340707b5cea05041ea851c939f48a000"
+    },
+    {
+      "tag": "technique/goal-chaining",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/goal-chaining"
+      ],
+      "definition": "An agent pursuing linked goals over a long period, one leading to the next.",
+      "path": "core/technique/goal-chaining.md",
+      "hash": "d9f2b8cfe881c1027cf2b3813900ed5274517b61842b8d8ed0fcd9f18edbf01f"
+    },
+    {
+      "tag": "technique/goal-decomposition",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/goal-decomposition"
+      ],
+      "definition": "Breaking a goal into smaller tasks an agent can carry out.",
+      "path": "core/technique/goal-decomposition.md",
+      "hash": "e981b23060a74d498ba2890a17169101793b41017804db502acb53302b05f155"
+    },
+    {
+      "tag": "technique/hallucination-mitigation",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/hallucination-mitigation"
+      ],
+      "definition": "Reducing made-up or unsupported claims in model output.",
+      "path": "core/technique/hallucination-mitigation.md",
+      "hash": "7a9b660716485333c6ff61886e2449c9fe08cbb9f6c8a0fe891ab2967717c4a5"
     },
     {
       "tag": "technique/human-in-the-loop",
@@ -208,6 +494,188 @@
       "hash": "ed928f1e68ec9b2a509b647e8df8c1cd00f787d6d6b63831e4285a09a9bc616f"
     },
     {
+      "tag": "technique/image-generation",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/image-generation"
+      ],
+      "definition": "Generating or editing images with a model.",
+      "path": "core/technique/image-generation.md",
+      "hash": "66920879668517c3d6c8efb8725c9d1e188d38f8aa15240cbeeea795c732ed03"
+    },
+    {
+      "tag": "technique/intent-preservation",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/intent-preservation"
+      ],
+      "definition": "Keeping an agent's actions true to what the person actually asked for.",
+      "path": "core/technique/intent-preservation.md",
+      "hash": "77d9b7764ead89ba452440bb3e8e3f3ea25fe5793ddaf8a6cac2cb2d1be4c282"
+    },
+    {
+      "tag": "technique/large-language-models",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/large-language-models"
+      ],
+      "definition": "Choosing, running or adapting large language models.",
+      "path": "core/technique/large-language-models.md",
+      "hash": "fca59558f862e31cfe320fe0f3cb5824612c80951a4b539c6582f7211aa656f1"
+    },
+    {
+      "tag": "technique/memory-governance",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/memory-governance"
+      ],
+      "definition": "Rules for what agents may remember, for how long, and who can see it.",
+      "path": "core/technique/memory-governance.md",
+      "hash": "67981d00ed3bb8ce075d7b4e20cb01e4080cc0e40845cfeb4aeeb2efb2217423"
+    },
+    {
+      "tag": "technique/multi-agent-collaboration",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/multi-agent-collaboration"
+      ],
+      "definition": "Several agents with different roles working toward one goal.",
+      "path": "core/technique/multi-agent-collaboration.md",
+      "hash": "7788f45264d015ff095b3374b4e05cbb9a94edfaa8fe6a3429715f891d1dbc20"
+    },
+    {
+      "tag": "technique/multimodal-generation",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/multimodal-generation"
+      ],
+      "definition": "Producing or combining text, images and audio in one model or flow.",
+      "path": "core/technique/multimodal-generation.md",
+      "hash": "f8594647c010fa47dca35710e5d3c32ebb4cd04d2ea5138f4f102693eabf75d4"
+    },
+    {
+      "tag": "technique/natural-language-processing",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/natural-language-processing"
+      ],
+      "definition": "Getting software to read, interpret or produce human language.",
+      "path": "core/technique/natural-language-processing.md",
+      "hash": "34ab67924b821c23213c751fc878b6f3c789e1464058bcfd2d3c846c8635f4ef"
+    },
+    {
+      "tag": "technique/observability",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/observability"
+      ],
+      "definition": "Logging and tracing what systems and agents did so it can be inspected later.",
+      "path": "core/technique/observability.md",
+      "hash": "8a1d03aa4c9df173c1baf6e76cf65e1672b3a46ca9961a022dc9e95561f28475"
+    },
+    {
+      "tag": "technique/output-validation",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/output-validation"
+      ],
+      "definition": "Checking model output against rules, schemas or tests before it is used.",
+      "path": "core/technique/output-validation.md",
+      "hash": "70bdb828fb527c509f16fe05d2e8b79b7d53a3843e537fe2af02684a52957895"
+    },
+    {
+      "tag": "technique/personalization",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/personalization"
+      ],
+      "definition": "Tailoring what an AI produces to a person's history, preferences or role.",
+      "path": "core/technique/personalization.md",
+      "hash": "d0fb41da7d249f64f40aeee4fb302fa11383aa7755a2edce71d5d7008baa0d75"
+    },
+    {
+      "tag": "technique/prompt-engineering",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/prompt-engineering"
+      ],
+      "definition": "Writing and refining instructions and context so a model does the task well.",
+      "path": "core/technique/prompt-engineering.md",
+      "hash": "282e076c920ef1ffe2127e87ea9b1d499b16f1a67b311b107f38e26c65b69ed4"
+    },
+    {
+      "tag": "technique/reasoning",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/reasoning"
+      ],
+      "definition": "Working through a problem step by step to reach a conclusion or decision.",
+      "path": "core/technique/reasoning.md",
+      "hash": "5c558905541e20d8386720dac1da0c1bcbc64a0b4da3f2832d18df7833ad5585"
+    },
+    {
+      "tag": "technique/recurrent-networks",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/recurrent-networks"
+      ],
+      "definition": "Neural networks that process sequences step by step, including LSTMs.",
+      "path": "core/technique/recurrent-networks.md",
+      "hash": "e3a3b19dfb34a16865c671a52d1cd468a6e0c5f85d1b19049dd0aed0003a5548"
+    },
+    {
+      "tag": "technique/reinforcement-learning",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/reinforcement-learning"
+      ],
+      "definition": "Training a model or agent by rewarding the outcomes you want.",
+      "path": "core/technique/reinforcement-learning.md",
+      "hash": "90bf7e76bcd38b6a66f1003b0e19d705dc6d2b8f8ce5ae5c10ad4009347147b6"
+    },
+    {
       "tag": "technique/relationship-building",
       "facet": "technique",
       "source": "core",
@@ -219,6 +687,201 @@
       "definition": "Deliberate effort to build or maintain a personal or organizational relationship.",
       "path": "core/technique/relationship-building.md",
       "hash": "1c8ee370177a0f217e2e9d490416e020742141458d224ca638c194e0442416c9"
+    },
+    {
+      "tag": "technique/retrieval-augmented-generation",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/retrieval-augmented-generation"
+      ],
+      "definition": "Retrieving relevant documents and giving them to a model as context for its answer.",
+      "path": "core/technique/retrieval-augmented-generation.md",
+      "hash": "3b858df6e2db9e0475c597da29b4146bf1b8ece99853f9b3d410fdbb3a5b25d9"
+    },
+    {
+      "tag": "technique/risk-management",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/risk-management"
+      ],
+      "definition": "Identifying the risks of an AI use and setting constraints to limit them.",
+      "path": "core/technique/risk-management.md",
+      "hash": "a5ded5f3bf5f53bc78cdfb7af74d54687cf5ccef67be5a4f3c49cb1b153682ee"
+    },
+    {
+      "tag": "technique/rollback",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/rollback"
+      ],
+      "definition": "Undoing an agent's changes when a step goes wrong.",
+      "path": "core/technique/rollback.md",
+      "hash": "e233f227a3c115fc9195ad25b0f277363508a21b4cec840d5daf35c120ffbf07"
+    },
+    {
+      "tag": "technique/self-improving-agents",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/self-improving-agents"
+      ],
+      "definition": "Agents that improve their own prompts, tools or skills from results.",
+      "path": "core/technique/self-improving-agents.md",
+      "hash": "f7f93bbd4c49e1ff9382b792ce9447b0b40905ecbb8347913c2b550d8d52989b"
+    },
+    {
+      "tag": "technique/self-reflection",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/self-reflection"
+      ],
+      "definition": "An agent reviewing its own work to catch errors and do better next time.",
+      "path": "core/technique/self-reflection.md",
+      "hash": "bf0c49d2a883691efc28c057e7488a2780066b839e463af208f7e5bc4787e72a"
+    },
+    {
+      "tag": "technique/speech-interfaces",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/speech-interfaces"
+      ],
+      "definition": "Turning speech into text and text into speech so people can talk to a system.",
+      "path": "core/technique/speech-interfaces.md",
+      "hash": "82c75bcb3ca628d078627144ed974a6b7f3f9cf68890d7c5631c20a0b3c68c16"
+    },
+    {
+      "tag": "technique/state-persistence",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/state-persistence"
+      ],
+      "definition": "Saving an agent's work state so a task can pause and resume across sessions.",
+      "path": "core/technique/state-persistence.md",
+      "hash": "0b4559bedac1e738795f86bed271f32f081ae77303bd896981c674934f565125"
+    },
+    {
+      "tag": "technique/summarization",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/summarization"
+      ],
+      "definition": "Condensing long content into a shorter account that keeps what matters.",
+      "path": "core/technique/summarization.md",
+      "hash": "3667928485e73e16b04c3aec16f4ad9c39900ca774cc41406ff74ea34e5e4590"
+    },
+    {
+      "tag": "technique/supervised-learning",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/supervised-learning"
+      ],
+      "definition": "Training a model on examples that are labeled with the right answer.",
+      "path": "core/technique/supervised-learning.md",
+      "hash": "be73ec3bd087f66859ec0cab6927b73c61e50fa16e405bbab50272ff12a4df44"
+    },
+    {
+      "tag": "technique/tool-orchestration",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/tool-orchestration"
+      ],
+      "definition": "Coordinating several tools, actions or plugins in sequence to finish a task.",
+      "path": "core/technique/tool-orchestration.md",
+      "hash": "7078c4b7c7d74ecb9c1f4365879ea1f8e6e12225563cbb2f9c40fe12ed4419b1"
+    },
+    {
+      "tag": "technique/tool-use",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/tool-use"
+      ],
+      "definition": "Letting a model call functions, tools or APIs to act or fetch facts.",
+      "path": "core/technique/tool-use.md",
+      "hash": "d9ec454af7c4c0dc53e7e019807ab70cda1316643da3e8ecfa01f1b3263bfbea"
+    },
+    {
+      "tag": "technique/transfer-learning",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/transfer-learning"
+      ],
+      "definition": "Reusing a model trained for one task as the starting point for another.",
+      "path": "core/technique/transfer-learning.md",
+      "hash": "9853ea4ea380f0b873c9d00c40ea25ffa361ff9176279dec60df29dd82ab2b65"
+    },
+    {
+      "tag": "technique/transformers",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/transformers"
+      ],
+      "definition": "Model architectures built on self-attention, the basis of most current language models.",
+      "path": "core/technique/transformers.md",
+      "hash": "d3b5a7aa6fb129864b88d16390350459c7f27a912a4c3bc545168c8c14e392fe"
+    },
+    {
+      "tag": "technique/unsupervised-learning",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/unsupervised-learning"
+      ],
+      "definition": "Finding patterns or groups in data that has no labels.",
+      "path": "core/technique/unsupervised-learning.md",
+      "hash": "564692f91adaebbd53764f49f566e018187706833be70a3541aefdd283930b96"
+    },
+    {
+      "tag": "technique/video-generation",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/video-generation"
+      ],
+      "definition": "Generating or editing video with a model.",
+      "path": "core/technique/video-generation.md",
+      "hash": "b5ec818b8a0f2f44efde8a6bc1e19a7969f439b44b3528da9e13f18f32d003a4"
     },
     {
       "tag": "tool/claude-code",
