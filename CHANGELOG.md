@@ -2,6 +2,15 @@
 
 Each entry starts with one plain sentence for users, then the technical detail. Dates come from the git history.
 
+## Unreleased
+
+**Summary:** The registry now proposes 51 technique tags, one for each building block of the Agentic AI framework, so the cards on the [PM Agentic AI framework page](https://github.com/dstaulcu/pm-agentic-ai-framework) and the notes in your vault can use the same names.
+
+- Added 51 notes under `core/technique/`, all `status: proposed`, such as `technique/retrieval-augmented-generation`, `technique/prompt-engineering`, `technique/agent-memory` and `technique/ai-guardrails`. Two framework cards reuse existing tags instead: Human-in-the-Loop Oversight (`technique/human-in-the-loop`) and Task Scheduling & Prioritisation (`technique/agent-scheduling`).
+- Overlapping tags say which to pick in `Use when:` / `Don't use when:` lines (context management, agent memory and state persistence; tool use and tool orchestration).
+- `docs/showcase.md` lists the framework page as a consumer.
+- `registry.json` regenerated (78 tags).
+
 ## 0.2.0 (2026-12-09)
 
 **Summary:** You can now tag organizations, teams and people, teams can record time-boxed priorities, and the README explains the registry for everyday users, administrators and developers in turn.
