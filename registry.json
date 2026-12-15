@@ -208,6 +208,19 @@
       "hash": "ed928f1e68ec9b2a509b647e8df8c1cd00f787d6d6b63831e4285a09a9bc616f"
     },
     {
+      "tag": "technique/identity-propagation",
+      "facet": "technique",
+      "source": "core",
+      "status": "proposed",
+      "replaced_by": null,
+      "aliases": [
+        "#technique/identity-propagation"
+      ],
+      "definition": "Carrying a person's identity from an agent or workflow through to the tools and systems it calls for them, so each call is allowed or refused as that person.",
+      "path": "core/technique/identity-propagation.md",
+      "hash": "58687cc68678ad97a008cd83aeadf29e0d6af28e23f10f982ce45c602419dc05"
+    },
+    {
       "tag": "technique/relationship-building",
       "facet": "technique",
       "source": "core",

@@ -2,6 +2,13 @@
 
 Each entry starts with one plain sentence for users, then the technical detail. Dates come from the git history.
 
+## Unreleased
+
+**Summary:** A new proposed tag, `technique/identity-propagation`, lets notes, projects and pages about passing a user's identity from agents through to the systems they call share one name.
+
+- Added `core/technique/identity-propagation.md` (`status: proposed`).
+- `registry.json` regenerated.
+
 ## 0.2.0 (2026-12-09)
 
 **Summary:** You can now tag organizations, teams and people, teams can record time-boxed priorities, and the README explains the registry for everyday users, administrators and developers in turn.
